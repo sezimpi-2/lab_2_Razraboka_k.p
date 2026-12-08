@@ -1,0 +1,111 @@
+newman
+
+Flight Forecast API
+
+→ Get all flights
+  GET http://localhost:5000/api/v1/flights [200 OK, 1.57kB, 40ms]
+  ✓  Status code is 200
+  ✓  Response is successful
+  ✓  Flights data is an array
+
+→ Get flights with high delay risk
+  GET http://localhost:5000/api/v1/flights?risk=HIGH [200 OK, 563B, 5ms]
+  ✓  Status code is 200
+  ✓  Only HIGH risk flights
+
+→ Get flight by ID
+  GET http://localhost:5000/api/v1/flights/f2 [200 OK, 551B, 4ms]
+  ✓  Status code is 200
+  ✓  Flight KR503 returned
+
+→ POST Create flight
+  POST http://localhost:5000/api/v1/flights [201 Created, 581B, 11ms]
+  ✓  Status code is 201
+  ✓  Delay risk calculated by server
+
+→ Validation error (duplicate)
+  POST http://localhost:5000/api/v1/flights [400 Bad Request, 408B, 4ms]
+  ✓  Status code is 400
+  ✓  Duplicate error returned
+
+→ Validation error (same airports)
+  POST http://localhost:5000/api/v1/flights [400 Bad Request, 430B, 4ms]
+  ✓  Status code is 400
+  ✓  Validation error returned
+
+→ Update flight
+  PUT http://localhost:5000/api/v1/flights/f1796724704004822 [200 OK, 499B, 4ms]
+  ✓  Status code is 200
+  ✓  Risk updated to HIGH
+
+→ Delete flight
+  DELETE http://localhost:5000/api/v1/flights/f1796724704004822 [204 No Content, 166B, 3ms]
+  ✓  Status code is 204
+
+→ Get deleted flight (404)
+  GET http://localhost:5000/api/v1/flights/f1796724704004822 [404 Not Found, 366B, 4ms]
+  ✓  Status code is 404
+  ✓  Not found error
+
+→ Get all routes
+  GET http://localhost:5000/api/v1/routes?page=1&limit=5 [200 OK, 891B, 4ms]
+  ✓  Status code is 200
+  ✓  Pagination fields present
+
+→ Create route
+  POST http://localhost:5000/api/v1/routes [201 Created, 424B, 3ms]
+  ✓  Status code is 201
+  ✓  Route created
+
+→ Create route with invalid load
+  POST http://localhost:5000/api/v1/routes [400 Bad Request, 444B, 2ms]
+  ✓  Status code is 400
+
+→ Get route by ID
+  GET http://localhost:5000/api/v1/routes/r1796724704145510 [200 OK, 419B, 3ms]
+  ✓  Status code is 200
+
+→ Delete route
+  DELETE http://localhost:5000/api/v1/routes/r1796724704145510 [204 No Content, 166B, 2ms]
+  ✓  Status code is 204
+
+→ AI forecast flight delay
+  POST http://localhost:5000/api/v1/flights/f2/ai-forecast [200 OK, 714B, 52ms]
+  ✓  Status code is 200
+  ✓  Probability between 0 and 1
+  ✓  Latency metrics returned
+
+→ AI forecast route load
+  POST http://localhost:5000/api/v1/routes/r2/ai-forecast [200 OK, 684B, 7ms]
+  ✓  Status code is 200
+  ✓  Recommendation returned
+
+→ AI chat: normal question
+  POST http://localhost:5000/api/v1/ai/chat [200 OK, 695B, 8ms]
+  ✓  Status code is 200
+  ✓  Answer not blocked
+
+→ AI chat: prompt injection blocked
+  POST http://localhost:5000/api/v1/ai/chat [200 OK, 453B, 10ms]
+  ✓  Status code is 200
+  ✓  Attack blocked
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               18 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │               18 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                0 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │               34 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 498ms                                    │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 5.36kB (approx)                         │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 9ms [min: 2ms, max: 52ms, s.d.: 13ms] │
+└──────────────────────────────────────────────────────────────┘
